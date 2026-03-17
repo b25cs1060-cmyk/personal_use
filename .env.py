@@ -1,0 +1,1 @@
+DATABASE_URL=postgresql://postgres:pyrol@localhost:5432/mcp_docs

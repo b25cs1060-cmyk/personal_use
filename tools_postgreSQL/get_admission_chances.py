@@ -1,5 +1,5 @@
 from sqlalchemy import and_
-from tools_postgreSQL.mcp_server import mcp
+from mcp_server import mcp
 from databases import finding_colleges,branch_change,seat_matrix
 from models import SessionLocal
 

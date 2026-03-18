@@ -129,3 +129,4 @@ def find_similar_college(college_query:str ,number_of_desired_results :int):
 
 if __name__ == "__main__":
     mcp.run()
+

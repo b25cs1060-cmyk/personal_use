@@ -1,4 +1,4 @@
-from embeddings import model,index
+from tools_pinecone.embeddings import model, index
 from mcp_server import mcp
 @mcp.tool()
 def find_similar_college(college_query:str ,number_of_desired_results :int):

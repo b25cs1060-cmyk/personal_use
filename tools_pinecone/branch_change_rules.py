@@ -2,7 +2,7 @@ from embeddings import model,index
 from mcp_server import mcp
 
 @mcp.tool()
-def branch_change_rules(query:str):  #here , college name will be included in the query asked by the user
+def branch_change_rules(query:str):  
     query_embeddings= model.encode(query).tolist()
     response=index.query(
         vectors=query_embeddings,

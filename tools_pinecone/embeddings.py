@@ -12,6 +12,7 @@ pinecone.init(
 )
 index=pinecone.Index('counselAI')
 
+
 courses_data = [
     {
         "college": "IIIT Hyderabad",
@@ -40,6 +41,8 @@ courses_data = [
     }
 ]
 
+
+
 branch_change_data=[{
     "college":"Indian Institute of Technology Bhubaneswar " ,
      "branch_change_rule":"Starting from the Academic Session 2024-25, there is no provision to change academic branch for any of the B.Tech. programmes. However, there is a provision for a B.Tech. student to choose an M.Tech. Programme  within the concerned discipline after completion of 3rd year (sliding mode).  The modalities are similar to a 5-year B.Tech.-M.Tech. dual degree programme.  "
@@ -49,6 +52,24 @@ branch_change_data=[{
      "college":"Indian Institute of Technology Mandi   " ,
      "branch_change_rule":"No Branch Change Option is available."
      }]
+
+
+
+technical_culture=[{
+    "college":"Indian Institue of Technology jodhpur",
+    "tech_culture":"The technical culture at Indian Institute of Technology Jodhpur is steadily growing and is largely student-driven, with active participation in programming, robotics, electronics, and innovation-based activities. Technical clubs such as the Programming Club and ACM Student Chapter regularly organize coding contests, workshops, and hackathons that help students build strong problem-solving and development skills"},{
+     "college":"Indian Institue of Technology Bombay",
+    "tech_culture":"The technical culture at Indian Institute of Technology Bombay is widely regarded as one of the strongest in India, with a long-established ecosystem of student-led technical societies, competitive programming groups, robotics teams, and research communities. Students actively participate in national and international competitions such as ICPC, hackathons, and robotics contests, supported by highly active clubs like the Programming Club, Web and Coding Club, and the Electronics Club"
+
+}]
+
+
+campus_life=[{
+    "college":"Indian Institue of Technology jodhpur",
+    "campus_life":"The campus life at Indian Institute of Technology Jodhpur is known for being modern, peaceful, and community-oriented, as the institute operates from a large and newly developed residential campus near Jodhpur. Most academic buildings, hostels, sports facilities, and student activity centers are located within the same campus area, which encourages strong interaction among students and faculty."
+},{  "college":"Indian Institue of Technology Bombay",
+    "campus_life":"The campus life at Indian Institute of Technology Bombay is considered one of the most vibrant among Indian engineering institutes, with a large, green residential campus located in Mumbai and surrounded by natural areas like Powai Lake. The institute offers a highly active student ecosystem with numerous technical clubs, cultural societies, entrepreneurship cells, and sports facilities that remain active throughout the year."
+}]
 
 
 def upload_course_data():
@@ -70,6 +91,42 @@ def upload_course_data():
 
 upload_course_data()
 
+
+
+def upload_technical_culture_data():
+    vectors=[]
+    for item in technical_culture:
+        text=f"{item['college']} {item['tech_culture']}"
+        embeddings=model.encode(text).tolist()
+
+        vectors.append({
+        "id": uuid.uuid4(),
+        "embeddings": embeddings,
+        "metadata":{
+            "college":item['college'],
+            "tech_culture":item['tech_culture'],
+        }
+    })
+    index.upsert(vectors)
+
+
+
+def campus_life_of_college():
+    vectors=[]
+    for item in campus_life:
+        text=f"{item['college']} {item['campus_life']}"
+        embeddings=model.encode(text).tolist()
+        vectors.append({
+            "id": uuid.uuid4(),
+            "embeddings": embeddings,
+            "metadata":{
+                "college":item['college'],
+                "campus_life":item['campus_life'],
+            }
+        })
+        index.upsert(vectors)
+
+
 def upload_branch_change_data():
     vectors=[]
 
@@ -86,5 +143,6 @@ def upload_branch_change_data():
             }
         })
         index.upsert(vectors)
+
 
 upload_branch_change_data()

@@ -1,16 +1,13 @@
+import os
+from dotenv import load_dotenv
+from pinecone import Pinecone
 from sentence_transformers import SentenceTransformer
-import pinecone
-import uuid
 
-from databases import branch_change
+load_dotenv()
+PINECONE_KEY = os.getenv("PINECONE_API_KEY")
 
-model=SentenceTransformer('all-MiniLM-L6-v2')
-#toy data-set!!
-pinecone.init(
-    api_key="YOUR_API_KEY",
-    environment="YOUR_ENV"
-)
-index=pinecone.Index('counselAI')
+
+model = SentenceTransformer('all-MiniLM-L6-v2')
 
 
 courses_data = [
@@ -47,7 +44,9 @@ branch_change_data=[{
     "college":"Indian Institute of Technology Bhubaneswar " ,
      "branch_change_rule":"Starting from the Academic Session 2024-25, there is no provision to change academic branch for any of the B.Tech. programmes. However, there is a provision for a B.Tech. student to choose an M.Tech. Programme  within the concerned discipline after completion of 3rd year (sliding mode).  The modalities are similar to a 5-year B.Tech.-M.Tech. dual degree programme.  "
 
+pc = Pinecone(api_key=PINECONE_KEY)
 
+index = pc.Index("counsel-core-culture")
      },{
      "college":"Indian Institute of Technology Mandi   " ,
      "branch_change_rule":"No Branch Change Option is available."
